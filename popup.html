@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EffiSight</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Local image to text</p>
+        <h1>EffiSight</h1>
+      </div>
+      <span class="badge">On-device</span>
+    </header>
+
+    <section
+      id="dropzone"
+      class="dropzone"
+      tabindex="0"
+      aria-label="Paste or upload an image"
+    >
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden />
+      <p class="drop-title">Paste with Ctrl+V or drop an image</p>
+      <p class="drop-sub">PNG, JPG, JPEG, WebP · screenshots, photos, charts, documents</p>
+      <button id="uploadBtn" type="button" class="ghost">Upload image</button>
+    </section>
+
+    <figure id="previewWrap" class="preview hidden">
+      <img id="preview" alt="Selected image preview" />
+      <figcaption id="previewMeta"></figcaption>
+    </figure>
+
+    <section class="controls">
+      <div class="modes" role="radiogroup" aria-label="Compression mode">
+        <label>
+          <input type="radio" name="mode" value="accuracy" checked />
+          Accuracy
+        </label>
+        <label>
+          <input type="radio" name="mode" value="compact" />
+          Compact
+        </label>
+      </div>
+      <button id="convertBtn" type="button" class="primary" disabled>Convert</button>
+    </section>
+
+    <section id="status" class="status hidden" aria-live="polite">
+      <div class="bar"><span id="statusBar"></span></div>
+      <p id="statusText">Working…</p>
+    </section>
+
+    <section id="stats" class="stats hidden">
+      <div><span>Image tokens</span><strong id="statImageTokens">—</strong></div>
+      <div><span>Text tokens</span><strong id="statTextTokens">—</strong></div>
+      <div><span>Ratio</span><strong id="statRatio">—</strong></div>
+      <div><span>Time</span><strong id="statTime">—</strong></div>
+      <p id="statNote" class="note"></p>
+    </section>
+
+    <section class="output">
+      <div class="output-head">
+        <h2>Structured output</h2>
+        <div class="output-actions">
+          <button id="copyBtn" type="button" class="ghost" disabled>Copy</button>
+          <button id="downloadBtn" type="button" class="ghost" disabled>JSON</button>
+        </div>
+      </div>
+      <textarea id="output" readonly placeholder="Converted representation will appear here."></textarea>
+    </section>
+
+    <p id="error" class="error hidden"></p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

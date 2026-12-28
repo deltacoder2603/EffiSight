@@ -1,0 +1,18 @@
+{
+  "name": "effisight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EffiSight Chrome extension: convert images into compact, LLM-readable structured text locally.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "setup": "npm install && npm run vendor && npm run icons",
+    "serve": "npx --yes serve -p 4173 ."
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "onnxruntime-web": "^1.22.0",
+    "tesseract.js": "^6.0.1"
+  }
+}
