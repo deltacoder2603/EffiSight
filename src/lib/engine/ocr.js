@@ -1,7 +1,7 @@
 /**
  * Phase 1: local OCR with Tesseract.js.
- * Worker, WASM core, and English trained data are loaded from the extension
- * package so no image or language file is fetched from a CDN at runtime.
+ * Worker, WASM core, and English trained data are loaded from the website
+ * so no image or language file is fetched from a CDN at runtime.
  */
 import { assetUrl } from "./assets.js";
 

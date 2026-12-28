@@ -1,5 +1,5 @@
 /**
- * Downloads and copies every runtime the extension needs so conversion
+ * Downloads and copies every runtime the website needs so conversion
  * stays fully local. Run: npm run vendor
  */
 import { createWriteStream, existsSync, mkdirSync, copyFileSync, readdirSync, statSync } from "node:fs";
@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const vendor = join(root, "vendor");
+const vendor = join(root, "public", "vendor");
 
 function ensureDir(path) {
   mkdirSync(path, { recursive: true });
@@ -51,7 +51,7 @@ async function main() {
     ["tesseract.min.js", "worker.min.js"].includes(name)
   );
   copyDirFiles(tesseractCore, join(vendor, "tesseract", "core"), (name) =>
-    name.startsWith("tesseract-core")
+    name.startsWith("tesseract-core-lstm") || name.startsWith("tesseract-core-simd-lstm")
   );
 
   await download(

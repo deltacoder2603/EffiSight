@@ -2,17 +2,36 @@
   "name": "effisight",
   "version": "1.0.0",
   "private": true,
-  "description": "EffiSight Chrome extension: convert images into compact, LLM-readable structured text locally.",
-  "type": "module",
+  "description": "EffiSight website: convert images into compact, LLM-readable structured text locally.",
   "scripts": {
-    "vendor": "node scripts/vendor.mjs",
-    "icons": "node scripts/generate-icons.mjs",
-    "setup": "npm install && npm run vendor && npm run icons",
-    "serve": "npx --yes serve -p 4173 ."
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "vendor": "node scripts/vendor.mjs"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@techstark/opencv-js": "^5.0.0-release.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
     "onnxruntime-web": "^1.22.0",
-    "tesseract.js": "^6.0.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "tesseract.js": "^6.0.1",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }

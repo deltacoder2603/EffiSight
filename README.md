@@ -1,6 +1,6 @@
 # EffiSight
 
-EffiSight is a Chrome extension that converts an image into compact, structured text that ChatGPT, Claude, Gemini, or any text-only LLM can read.
+EffiSight is a website that converts an image into compact, structured text that ChatGPT, Claude, Gemini, or any text-only LLM can read.
 
 The goal is to keep enough visual information to answer questions about the image while using fewer input tokens than sending the original image to a vision model. Lower token cost is recorded separately from accuracy.
 
@@ -13,28 +13,31 @@ All conversion runs locally in the browser. Images are not uploaded, API keys ar
 - Accuracy and Compact modes
 - Copy or download the structured representation
 - Estimated token cost, compression ratio, and processing time
+- Black-and-white interface built with the default shadcn theme
 
-## Install from GitHub
+## Run locally
 
 1. Clone or download this repository.
-2. If `vendor/` is missing, install the local runtimes:
+2. Install dependencies and local runtimes:
 
 ```bash
 npm install
 npm run vendor
-npm run icons
 ```
 
-3. Open `chrome://extensions` in Chrome, or `brave://extensions` in Brave.
-4. Enable **Developer mode**.
-5. Click **Load unpacked**.
-6. Select the EffiSight folder.
+3. Start the website:
 
-The packaged `vendor/` files are under GitHub’s 100 MB file limit, so the extension can be loaded after a normal clone.
+```bash
+npm run dev
+```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+If `public/vendor/` is already present, `npm run vendor` can be skipped.
 
 ## Use it
 
-1. Click the EffiSight icon.
+1. Open the site.
 2. Paste an image with Ctrl+V, drop a file, or upload PNG, JPG, JPEG, or WebP.
 3. Choose **Accuracy** or **Compact**.
 4. Click **Convert**.
@@ -78,28 +81,29 @@ Eight public images were converted in both modes: a screenshot, two photographs,
 
 | File | Purpose |
 | --- | --- |
-| `manifest.json` | Manifest V3 definition, popup, local-only CSP |
-| `popup.html` / `popup.css` / `popup.js` | Upload, paste, preview, convert, copy, download |
-| `src/input.js` | Image intake |
-| `src/image-processor.js` | Resize and OCR canvas preparation |
-| `src/ocr.js` | Local Tesseract.js OCR |
-| `src/opencv-loader.js` | Local OpenCV.js loader |
-| `src/colors.js` | Palette and color names |
-| `src/regions.js` | OpenCV contours and region shapes |
-| `src/detector.js` | YOLOv8n object detection with ONNX Runtime Web |
-| `src/spatial.js` | Spatial relationships from measured boxes |
-| `src/compressor.js` | Semantic compression and decoding instructions |
-| `src/tokens.js` | Token and compression estimates |
-| `src/pipeline.js` | End-to-end conversion |
+| `src/app/page.tsx` | Website layout, convert section, benchmark summary |
+| `src/components/converter.tsx` | Upload, paste, preview, convert, copy, download |
+| `src/components/ui/` | shadcn components |
+| `src/lib/engine/input.js` | Image intake |
+| `src/lib/engine/image-processor.js` | Resize and OCR canvas preparation |
+| `src/lib/engine/ocr.js` | Local Tesseract.js OCR |
+| `src/lib/engine/opencv-loader.js` | Local OpenCV.js loader |
+| `src/lib/engine/colors.js` | Palette and color names |
+| `src/lib/engine/regions.js` | OpenCV contours and region shapes |
+| `src/lib/engine/detector.js` | YOLOv8n object detection with ONNX Runtime Web |
+| `src/lib/engine/spatial.js` | Spatial relationships from measured boxes |
+| `src/lib/engine/compressor.js` | Semantic compression and decoding instructions |
+| `src/lib/engine/tokens.js` | Token and compression estimates |
+| `src/lib/engine/pipeline.js` | End-to-end conversion |
 | `scripts/vendor.mjs` | Copies and downloads local OCR and vision runtimes |
-| `vendor/` | Packaged Tesseract, OpenCV, ONNX Runtime, and YOLOv8n |
+| `public/vendor/` | Packaged Tesseract, OpenCV, ONNX Runtime, and YOLOv8n |
 | `RESULTS.md` | Benchmark tables and information-loss notes |
 
 ## Privacy
 
-- Processing stays in the extension page.
-- Runtime libraries and models are packaged in `vendor/`.
-- The extension does not request host permissions or network access for conversion.
+- Processing stays in the browser page.
+- Runtime libraries and models are packaged in `public/vendor/`.
+- Images are not uploaded for conversion.
 - Preview and output live in memory until you copy or download them.
 
 ## Limits
@@ -109,4 +113,4 @@ Eight public images were converted in both modes: a screenshot, two photographs,
 - Token counts are estimates based on character length and a GPT-4o-style vision tiling formula.
 - Compact Mode can drop low-confidence detail. Use Accuracy Mode when a question depends on small text or layout.
 
-Third-party runtimes in `vendor/` keep their own licenses: Tesseract.js, OpenCV.js, ONNX Runtime Web, tessdata, and YOLOv8n.
+Third-party runtimes in `public/vendor/` keep their own licenses: Tesseract.js, OpenCV.js, ONNX Runtime Web, tessdata, and YOLOv8n.
